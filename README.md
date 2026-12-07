@@ -10,6 +10,28 @@ V6.0.0 彻底摆脱「AI 生图好看但物理错」的不可控路径，以**�
 
 ---
 
+## V6.0.0 示例效果（100% 零 AI 程序化生成）
+
+以下示例全部由 V6.0.0 零 AI 引擎（Blender 4.5 Cycles + 原生可编辑 SVG）直接生成并通过 `physics_gate.py` 物理门禁：
+
+### Style B — 3D 写实明暗（`cartoon3d.py` + `svg_overlay.py`）
+
+| QGP 电磁场、无散 RK4 细磁力线与扁平洛伦兹收缩核（`P1`/`P2`/`P5` PASS） | 各向异性 QGP 体积渲染与解析高斯 $-\nabla P$ 膨胀（`P1`/`P8`/`P17` PASS） |
+|---|---|
+| ![QGP EM Fields 3D](assets/v6-showcase/styleB_qgp_em_fields_3d.png) | ![Anisotropic Hydro 3D](assets/v6-showcase/styleB_anisotropic_hydro_3d.png) |
+
+### Style A — 2.5D 纯原生可编辑矢量（`vector25d.py`）
+
+| 重离子碰撞五阶段演化（$t<0$ 碰撞前 + $\tau \ge 0$，`P15` PASS） | 重子–反重子夸克重排与规范 QCD 色单态（`P16` PASS） |
+|---|---|
+| ![Heavy-Ion 5-Stage Evolution](assets/v6-showcase/styleA_heavy_ion_5stage_evolution.png) | ![Baryon Rearrangement QCD Color](assets/v6-showcase/styleA_baryon_rearrangement_qcd_color.png) |
+
+| 纵向膨胀洛伦兹力与楞次感应反向磁场（`P1`/`P18` PASS） | $D^0 \to K^-\pi^+$ 次级顶点正交 $\text{DCA}=L\sin\theta$ 与反向偏转（`P12` PASS） |
+|---|---|
+| ![Lorentz Force and Lenz Induction](assets/v6-showcase/styleA_lorentz_lenz_induction.png) | ![D0 Displaced Vertex](assets/v6-showcase/styleA_d0_displaced_vertex.png) |
+
+---
+
 ## 核心架构：双路线零 AI 渲染引擎
 
 根据题材几何特征自动路由，不强行用单一工具画所有图：
