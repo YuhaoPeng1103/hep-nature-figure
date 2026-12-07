@@ -1,0 +1,54 @@
+{
+  "id": "journal-clean-vector-25d",
+  "version": "1.0.0",
+  "description": "Clean publication-grade 2.5D translucent technical vector schematic profile calibrated from published heavy-ion physics figures (PRL/PRC/Nature clean vector style). Replaces forced render3d when the target aesthetic is crisp semantic translucent vector illustration.",
+  "style_mode": "technical_vector_25d",
+  "canvas": {
+    "default_width_mm": 183.0,
+    "background": "#ffffff"
+  },
+  "palette": {
+    "species_A_fill": "#f49725",
+    "species_A_ribbon": "#f6ae4b",
+    "species_A_stroke": "#5c3408",
+    "species_B_fill": "#126b3c",
+    "species_B_ribbon": "#3d8e68",
+    "species_B_stroke": "#0b3d22",
+    "slice_fill": "#e9edf0",
+    "slice_stroke": "#444c54",
+    "cylinder_outline": "#555e68",
+    "physics_vector": "#1f2a7a",
+    "highlight_line": "#d62828",
+    "text_primary": "#11161c",
+    "text_secondary": "#2c343c"
+  },
+  "opacity": {
+    "tapered_ribbon": 0.56,
+    "short_bar": 0.36,
+    "slice_plane": 0.42
+  },
+  "strokes_mm": {
+    "slice_ellipse": 0.24,
+    "cylinder_edge": 0.24,
+    "marker_outline": 0.22,
+    "physics_axis_dashed": 0.30,
+    "physics_arrow": 0.38,
+    "fluctuation_red": 0.28,
+    "eta_arrow": 0.28
+  },
+  "typography": {
+    "title_family": "Arial, Helvetica, sans-serif",
+    "math_family": "Cambria Math, DejaVu Serif, Times New Roman, serif",
+    "title_pt": 9.2,
+    "subtitle_pt": 8.4,
+    "math_pt": 7.6,
+    "panel_label_pt": 9.0
+  },
+  "sketch_decode_rules": [
+    "Light vs dark sketch polygons map to two contrasting semantic species (species_A warm orange vs species_B forest green).",
+    "Opposite tapering (wide polygon -> thin line + dot) maps to translucent trapezoidal wedges tapering smoothly between end caps.",
+    "Solid vs dashed cross-section ellipses map to front/back translucent pale-grey elliptical planes (never boxy 3D glass rectangles).",
+    "Tick marks + diverging zoom arrows map to clean cut/zoom indicators (scissors + arrows + |Δη| ≲ 2).",
+    "Short overlapping bars in zoomed insets use lower-opacity rounded strips with crisp red highlight lines for local fluctuations."
+  ]
+}

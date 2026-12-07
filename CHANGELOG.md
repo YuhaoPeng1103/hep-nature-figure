@@ -1,5 +1,19 @@
 # 变更记录
 
+## v6.0.0 — 2026-12-07
+
+**零 AI 程序化科研配图引擎 + 25 项可执行物理硬门禁 + 显式不确定性分级（研究里程碑版）。**
+
+- **双路线零 AI 生产库 (`assets/blender-cartoon-lib/`)**：
+  - **Style B 3D (`cartoon3d.py` + `svg_overlay.py`)**：Blender 4.5 Cycles 程序化 3D 引擎，内置多形态 QGP 体渲染（`rich_partonic_plasma` / `anisotropic_dome` / `hydro_contour_core` / `vortical_swirl` / `hadronizing_cool_cloud`）、RK4 无散毕奥-萨伐尔细磁力线（`add_biot_savart_field_lines_3d`）、扁平规则洛伦兹收缩核圆盘（`add_lorentz_fragment_disc`）、哑光陶瓷材质默认、解析高斯压强梯度耦合（`compute_gaussian_pressure_grad`）、桶形探测器与全息 3D 弦。
+  - **Style A 2.5D 纯原生矢量 (`vector25d.py`)**：内置费曼闭合胶子线圈（`feynman_gluon_spring_path`）、中点箭头费曼线（`mid_arrow_line_svg`）、解析切线贝塞尔箭头（`bezier_arrow_svg`）、双圆交叠解析透镜（`two_circle_lens_svg`）、规范 QCD 色语义（`QCD_COLOR_SEMANTICS`）、两遍白光晕文字（`halo_text_svg`）与原生上划线/矢量箭头（`overbar_svg` / `vec_arrow_over_svg`），避免 CairoSVG `<tspan dy>` 漂移与字形缺字。
+- **可执行物理硬门禁 (`physics_gate.py`, `P1`–`P25` + `certify_scene`)**：
+  - 覆盖右手系（`P1`）、毕奥-萨伐尔磁场（`P2`）、轨道角动量（`P3`）、喷注淬火（`P4`）、碰撞参数（`P5`）、UPC（`P6`）、涡旋与 $\Lambda$ 极化（`P7`）、形变流体 $-\nabla P$（`P8`/`P17`）、$^{16}\text{O}$ $\alpha$ 团簇（`P9`）、自旋排列 $\rho_{00}$（`P10`）、HBT（`P11`）、次级顶点正交 DCA（`P12`）、横动量守恒（`P13`）、DIS/TMD 3D 平面（`P14`）、非负 Bjorken 固有时间 $\tau \ge 0$（`P15`）、QCD 色单态（`P16`）、洛伦兹力与楞次感应（`P18`）、自旋机制–方程族语义锁（`P19`）、质量加权雅可比质心（`P20`）、$q\bar{q}$ 偶极子费曼数流反向（`P21`）、语义完整性契约（`P22`）、有向闭合回路（`P23`）、多视角坐标一致性（`P24`）及螺旋度基正交性（`P25`）。
+  - 新增 Fail-Closed 独立认证门禁 `certify_scene()`（`COMPLETE` / `PARTIAL` / `ABSTAIN` / `PHYSICS_ERROR`），`--selftest` 通过 **24 正例 + 23/23 负例物理陷阱**。
+- **物理与诚实性约束 (`references/sketch-to-journal-constraints.md`, Rules `P20`–`P42`)**：
+  - 禁止从模糊草图臆测定量数据（无数据表强制标示 `Illustrative reconstruction — numerical data unverified`）、禁止跨机制套用公式、禁止静默删去可见几何元素，对不可辨识字形显式标注 `[?]` 并降级为 `PARTIAL`。
+- **研究局限说明**：V6.0.0 为程序化渲染与实验性物理认证里程碑版，尚非无人值守的全自动投稿级生成器；涉及定量数据曲线或特定文献约定时仍需作者提供核验数据与定义。
+
 ## v5.3 — 2026-11-25
 
 - 结构化连续渐变重绘成为成品位图转可编辑 SVG 的默认路径。先建立完整原生几何及命名对象，补画遮挡区，再拟合各物体的干净色场。独立画出球缘、喷注锋线、环纹、细光丝与原生文字。

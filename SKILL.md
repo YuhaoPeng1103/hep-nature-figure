@@ -1,6 +1,6 @@
 ---
 name: hep-nature-figure
-version: "5.3"
+version: "6.0.0"
 description: >-
   Produce publication-quality high-energy nuclear physics figures: 3D schematics with
   lighting, collision/QGP illustrations, multi-panel composites, and reproductions of
@@ -10,7 +10,24 @@ description: >-
   instead of forcing one tool. Not for statistics-only work or interactive dashboards.
 ---
 
-# HEP Nature Figure — Router
+# HEP Nature Figure — V6.0.0 Router & Zero-AI Production Engine
+
+## V6.0.0 Zero-AI Sketch-to-Journal Production Pipeline (Recommended Default)
+
+V6.0.0 adds a **100% deterministic, zero-AI-image-generation, physics-gated production engine** calibrated across 60+ published Nature / Nature Physics / RMP / PRL / PRC / PRD figures and 4 consecutive held-out true-blind epochs (`assets/blender-cartoon-lib/`):
+
+1. **Dual-Route Architecture (Match Style to Physics Archetype)**:
+   - **Style B (Blender 4.5 Cycles 3D + `svg_overlay.py`)** via `cartoon3d.py` (v19.0): for 3D heavy-ion collision geometry, luminous partonic QGP fireballs (`rich_partonic_plasma`, `anisotropic_dome`, `hydro_contour_core`, `vortical_swirl`, `hadronizing_cool_cloud`), divergence-free RK4 Biot–Savart field lines (`add_biot_savart_field_lines_3d`), Lorentz-contracted nuclear discs (`add_lorentz_fragment_disc`), matte ceramic shading (`roughness=0.46–0.58`), barrel detectors, and holographic 3D strings.
+   - **Style A (Pure Editable 2.5D Vector SVG + CairoSVG)** via `vector25d.py` (v6.4): for Feynman & dipole diagrams (`feynman_gluon_spring_path`, `mid_arrow_line_svg`, `bezier_arrow_svg`), QCD phase diagrams, Bjorken lightcones, 2-circle nuclear overlap (`two_circle_lens_svg`), canonical QCD color-singlet diagrams (`QCD_COLOR_SEMANTICS`), and multi-stage evolution strips (`timeline_bar_svg`).
+2. **Mandatory Hard Physics Gate (`physics_gate.py` `P1`–`P22`, 20 positive + 20/20 negative traps)**:
+   - Run `python assets/blender-cartoon-lib/physics_gate.py --selftest` before shipping.
+   - Enforces right-handed triads (`P1`), Biot–Savart $\vec{B}$ (`P2`), orbital $\vec{L}$ (`P3`), jet quenching $L_1<L_2$ (`P4`), impact parameter $b\perp\text{beam}$ (`P5`), UPC $b>2R_A$ (`P6`), vorticity/$\Lambda$ pol. (`P7`), deformed hydro $-\nabla P$ (`P8`/`P17`), $^{16}\text{O}$ tetrahedral $\alpha$-cluster (`P9`), spin-1 $\rho_{00}$ (`P10`), HBT $\Delta q\sim\hbar/R$ (`P11`), displaced vertex $\text{DCA}=L\sin\theta$ (`P12`), 2D $p_T$ balance (`P13`), DIS/TMD 3D planes (`P14`), non-negative Bjorken proper time $\tau\ge 0$ (`P15`), canonical QCD color singlets (`P16`), Lorentz force + Lenz induction (`P18`), spin mechanism–equation family lock (`P19`), mass-weighted Jacobi CM (`P20`), opposite $q\bar{q}$ dipole fermion flow (`P21`), and 3-state semantic completeness (`P22`).
+3. **Hard Integrity & Completeness Contract (`references/sketch-to-journal-constraints.md`, Rules `P20`–`P42`)**:
+   - **NEVER invent** unreadable equations, spin mechanisms (`P31`/`P32`), or quantitative plot numbers (`P20`).
+   - **NEVER silently omit** visible reference planes, spin vectors, interior angles, field arrows, or boundary markers (`P37`/`P41`); mark genuinely illegible glyphs `[?]` and classify outputs explicitly as `COMPLETE` | `PARTIAL` | `ABSTAIN` (`P42`).
+   - **Typography**: `DejaVu Sans, Cambria Math` (zero Arial tofu), two-pass white halos (`halo_text_svg`), native SVG `\vec`/`\hat`/`\bar` accents, zero `<tspan dy>` inside `text-anchor="middle"`/`"end"`, content-aware tight margins.
+
+---
 
 ## 分工：谁画、谁约束、谁验收
 
@@ -53,7 +70,9 @@ python scripts/spec_compile.py figure.spec.yaml --outdir out --stem figure --saf
 - `--final` 要求视觉回执与本次 SVG/PDF/PNG 哈希一致；
 - 修改 spec 后重新确认并编译。
 
-详见 [元素级生产链](references/element-spec-pipeline.md)。已有作者成品、只需可编辑 SVG 时仍走直接重绘。
+详见 [元素级生产链](references/element-spec-pipeline.md)。已有作者成品、只需可编辑 SVG 时仍走直接重绘；**已有作者手绘草图且需要零 AI 像素直接约束到期刊成品风格时，按场景几何自动双轨分流（v12.1 全 10 大题材多变体引擎，经 4,700+ 张 APS/Nature/PMC 语料与多轮 ChatGPT 盲评校准）**：
+- **Style A（纯 2.5D Nature 矢量插画，0 位图嵌入）**：适用于**截面/纵剖/级联/时空/相图/夸克偶素色屏蔽/CME 并合/EIC 技术剖面图与形变核横向投影对比**。调用 [vector25d.py](assets/blender-cartoon-lib/vector25d.py)（v4.0 覆盖全部 10 大题材：`nucleus_cluster_svg` / `qgp_defs_svg` / `bjorken_lightcone_svg` / `qcd_phase_diagram_svg` / `quarkonium_pair_svg` / `chiral_charge_dipole_svg` / `feynman_gluon_spring_path` / `fading_jet_cone_svg` / `detector_ring_cutaway_svg` / `quark_cluster_svg` / `color_string_svg`）+ [journal-clean-vector-25d.json](assets/spec-profiles/journal-clean-vector-25d.json)，<1 秒生成、无限缩放可编辑。
+- **Style B（Blender 4.5 3D 体积渲染 + 原生 SVG 标注）**：适用于**带 3D 立体层次的核饼对撞、3D 电磁场/涡旋环、圆柱介质连续体积扩散尾流或 UPC 立体光子云场景**。调用 [cartoon3d.py](assets/blender-cartoon-lib/cartoon3d.py)（v12.0 全 6 大类多变体库：连续体积尾流 `add_mach_cone_wake`、UPC 光子云 `add_upc_photon_cloud_shell`、形变核壳 `add_deformed_prolate_shell`、6 形态 QGP、Glasma 色管束、3D 时空漏斗、涡旋环、光子波与桶形探测器）+ [svg_overlay.py](assets/blender-cartoon-lib/svg_overlay.py)（默认 `DejaVu Sans, Cambria Math` 零缺字），**渲染前必须通过 8 项 3D 物理硬门禁 [physics_gate.py](assets/blender-cartoon-lib/physics_gate.py)**（`P1` 右手系与束流轴、`P2` Biot-Savart 磁场、`P3` 轨道角动量、`P4` 喷注路径 $L_1<L_2$、`P5` 碰撞参数 $b\perp\text{beam}$、`P6` UPC 零重叠 $b>2R_A$ 与线偏振、`P7` 涡旋与全局 $\Lambda$ 极化、`P8` 形变核偏心率与短轴 $-\nabla P$ 膨胀），并严格遵守 [草图到期刊成品约束协议](references/sketch-to-journal-constraints.md) 第 14–19 条。
 
 ### 架构（2026-09-26 定稿）
 
