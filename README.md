@@ -1,13 +1,28 @@
 # hep-nature-figure
 
-> **最终 SVG 默认同时交付两版（2026-11-19）：原生几何 `_edit.svg` + 独立透明纹理 `_texture.svg`。** `_edit.svg` 是默认且投稿用的无限缩放版本；`_texture.svg` 保留随对象移动的细材质。原来的 [几何重绘](references/direct-svg-redraw.md) 保留，双版验收见 [双版制作与验收](references/dual-svg.md)。
-> **V5.3 结构化 SVG 重绘**用完整原生几何、连续材质渐变和独立对象组保留球缘、喷注轮廓和遮挡关系。有位图基准时，两版在原尺寸过 [保真门禁](references/svg-fidelity.md)，并按 [连续渐变流程](references/continuous-gradient-svg.md) 做 4 倍回渲染和真编辑。
+> **V6.0.0 零 AI 程序化引擎 + 25 项可执行物理硬门禁（2026-12-07）**：新增确定性 **Style B 3D**（Blender 4.5 Cycles `cartoon3d.py` + `svg_overlay.py`）与 **Style A 2.5D 纯原生矢量**（`vector25d.py`）双路线生产库，强制执行 `physics_gate.py`（`P1`–`P25` + Fail-Closed `certify_scene()`，24 正例 + 23/23 负例物理陷阱全通过）与 [物理与诚实性约束](references/sketch-to-journal-constraints.md)（Rules `P20`–`P42`，支持 `COMPLETE` / `PARTIAL` / `ABSTAIN` 显式不确定性分级）。
+> **双版 SVG 交付与 V5.3 结构化重绘**：已有成品位图需转可编辑 SVG 时，仍默认交付原生几何 `_edit.svg` + 独立透明纹理 `_texture.svg`（见 [双版制作与验收](references/dual-svg.md)、[保真门禁](references/svg-fidelity.md) 与 [连续渐变流程](references/continuous-gradient-svg.md)）。
 
-**面向高能核物理 3D 示意图的配图 Skill。** 从手绘草图或物理描述出发，在草图和成品上核对几何关系，保留复杂的光照与渐变，并交付零嵌入位图的 SVG 与按物理对象分层的编辑稿。
+**面向高能核物理 3D/2.5D 示意图的配图 Skill。** 从手绘草图或物理描述出发，通过零 AI 程序化 3D/矢量引擎与可执行物理门禁核对几何、符号与守恒关系，对草图中不可辨识的数值或公式显式标注不确定性而非臆测，并交付可编辑 SVG 与高分辨率成品。
 
-当前版本为 [v5.3.1](CHANGELOG.md#v531--2026-11-25)。成品位图重绘用 [双版交付审查](references/svg-fidelity.md#双版交付审查) 检查关键轮廓和细线，并回渲染移动、显隐和 4 倍局部。
+当前版本为 [v6.0.0](CHANGELOG.md#v600--2026-12-07)（研究里程碑版：涵盖程序化渲染、实验性物理认证与显式不确定性分级；涉及定量数据曲线或特定文献约定时仍需作者提供核验数据与定义）。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+---
+
+## V6.0.0 零 AI 双路线引擎与物理门禁（快速开始）
+
+```bash
+# 运行 25 项物理硬门禁自检（24 正例 + 23/23 负例物理陷阱）
+python assets/blender-cartoon-lib/physics_gate.py --selftest
+```
+
+- **Style B（3D 碰撞/QGP/电磁场/探测器）**：`assets/blender-cartoon-lib/cartoon3d.py` + `svg_overlay.py`
+  - 多形态 QGP 体渲染（`rich_partonic_plasma` / `anisotropic_dome` / `hydro_contour_core` / `vortical_swirl` / `hadronizing_cool_cloud`）、32 小夸克+12 细胶子、RK4 无散毕奥-萨伐尔细磁力线（`add_biot_savart_field_lines_3d`）、扁平规则洛伦兹收缩核圆盘（`add_lorentz_fragment_disc`）、解析高斯压强梯度耦合（`compute_gaussian_pressure_grad`）与哑光陶瓷材质默认。
+- **Style A（2.5D 费曼图/偶极子/相图/演化条）**：`assets/blender-cartoon-lib/vector25d.py`
+  - 闭合卷曲费曼胶子线（`feynman_gluon_spring_path`）、中点箭头费曼线（`mid_arrow_line_svg`）、解析切线贝塞尔箭头（`bezier_arrow_svg`）、双圆交叠解析透镜（`two_circle_lens_svg`）、规范 QCD 色语义锁（`QCD_COLOR_SEMANTICS`）与 CairoSVG 安全的两遍白光晕文字（`halo_text_svg`）。
+- **可执行物理门禁与三态认证**：`assets/blender-cartoon-lib/physics_gate.py`（`P1`–`P25`）+ `certify_scene()` Fail-Closed 门禁（`COMPLETE` / `PARTIAL` / `ABSTAIN` / `PHYSICS_ERROR`），配合 [sketch-to-journal-constraints.md](references/sketch-to-journal-constraints.md)（Rules `P20`–`P42`）。
 
 ---
 
