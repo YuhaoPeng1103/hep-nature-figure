@@ -1,6 +1,6 @@
 ---
 name: hep-nature-figure
-version: "6.0.0"
+version: "6.0.1"
 description: >-
   Zero-AI programmatic scientific figure engine for high-energy nuclear physics (HEP):
   3D Blender Cycles schematics (collision geometry, QGP fireballs, EM fields, detectors)

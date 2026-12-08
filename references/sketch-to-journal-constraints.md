@@ -133,3 +133,15 @@ Never drift into chunky cartoon clip-art or muddy grey boxes. Apply these 5 rule
 - **Rule 41 (`P40` Exact Geometric Primitives)**: Use two translated circular disks + analytical lens overlap (`two_circle_lens_svg`), never an unfaithful single ellipse.
 - **Rule 42 (`P41` Boundary-Condition Preservation)**: Preserve curved boundary attachments, horizon dots, and endpoint markers as semantic objects.
 - **Rule 43 (`P42` Explicit Partial-Completion State)**: Tag outputs with `COMPLETE` | `PARTIAL` (with explicit `Scientific annotation unresolved` note) | `ABSTAIN`. Never export a stripped `PARTIAL` figure masquerading as `COMPLETE`.
+
+## v20.0 Pre-Render Spec & Composite Hadron Aesthetics
+
+- **Rule 44 (Pre-Render Element Spec Confirmation)**: Whenever the user provides a hand-sketch or new figure request with any unstated physics details (e.g. particle species $\pi/K/p$, 3D jet cones vs arrows, composite nucleon internal structure, exact equations), ALWAYS present a concise 10–15 line **Pre-Render Spec (`出图规格单`)** listing style, physical objects, coordinate conventions, and labels/equations for user confirmation or additions BEFORE launching Blender/SVG rendering.
+- **Rule 45 (Context-Aware Nucleon Substructure)**: For **few-nucleon** ($p+p$, $p+A$) schematics, prefer `add_composite_nucleon_3d()` (translucent bag + 3 valence quarks + gluon springs) when nucleon substructure clarifies the collision. For **heavy-ion $A+A$** nuclei (`Au+Au`, `Pb+Pb`), keep `add_lorentz_fragment_disc()` or `add_nucleon_cluster()` with matte ceramic shading so many-nucleon clusters stay clean and uncluttered.
+- **Rule 46 (v20.2 Editorial Matte & Hierarchy Defaults)**: Use `make_matte_editorial_mat` (`roughness=0.62`, `spec=0.20`, `coat=0.06`) and `EDITORIAL_PALETTE` (`participants #BD6258`, `spectators #71869E`, `current #25866C`, `bfield #514CA0`, `qgp_core #D97543`) as the default for 3D nucleons/particles; keep rear-facing/outer auxiliary lines at reduced opacity (`0.30–0.40`) and route planar conceptual transport diagrams (e.g. shear quadrupole) to restrained Style A 2.5D.
+
+## v20.3 Channel, Hypothesis & Lattice Locks (ChatGPT 12-Figure Audit)
+
+- **Rule 47 (Interaction-Channel Identity Lock)**: Never confuse two-photon fusion ($\gamma\gamma \to X$) with photonuclear vector-meson photoproduction ($\gamma A \to V A$). Verify the channel against the source figure before labeling.
+- **Rule 48 (Scientific Hypothesis Qualifier)**: Explicitly qualify unconfirmed or model-dependent structures (e.g. `f₀(980): candidate tetraquark`, `Hypothetical CEP` / `Conjectured QCD Phase Diagram`). Never present hypotheses as established facts.
+- **Rule 49 (Lattice Notation Distinction)**: Explicitly distinguish lattice site counts ($N_\eta, N_\perp$), lattice spacings ($a_\eta, a_\perp$), and physical/rapidity extents ($\Delta\eta = N_\eta a_\eta, L = N_\perp a_\perp$). Never silently swap site counts for coordinate intervals.

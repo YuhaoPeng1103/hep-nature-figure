@@ -34,6 +34,16 @@ PALETTE = {
     "graphite":  (0.34, 0.38, 0.44),
 }
 
+# v20.2 ChatGPT-calibrated Nature Editorial Palette (linear sRGB equivalents)
+EDITORIAL_PALETTE = {
+    "qgp_core":     (0.70, 0.18, 0.06),  # #D97543
+    "medium_rim":   (0.87, 0.41, 0.17),  # #F0AC72
+    "participants": (0.51, 0.12, 0.10),  # #BD6258
+    "spectators":   (0.16, 0.24, 0.34),  # #71869E
+    "current":      (0.02, 0.24, 0.15),  # #25866C
+    "bfield":       (0.08, 0.07, 0.35),  # #514CA0
+}
+
 
 # ── 1. Nature Editorial Studio Scene & Softbox Lighting ─────────────────────
 def setup_studio(res_x=1800, res_y=1200, ortho_scale=16.0, samples=32, cam_elev_deg=26.0, cam_azim_deg=-22.0,
@@ -1599,8 +1609,8 @@ def add_em_field_quad_arrows(center=(0.0, 0.0, 0.0), spread=2.2, length=1.65,
     return objs
 
 
-def make_matte_editorial_mat(name, color, roughness=0.54, coat=0.08, spec=0.26):
-    """v12.0 Nature editorial matte-satin material for context nuclei/housings (eliminates plastic toy glare)."""
+def make_matte_editorial_mat(name, color, roughness=0.62, coat=0.06, spec=0.20):
+    """v20.2 Nature editorial matte-ceramic material (roughness 0.62, spec 0.20 — zero plastic pebble glare)."""
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     nodes, links = mat.node_tree.nodes, mat.node_tree.links
@@ -1761,19 +1771,19 @@ def add_biot_savart_field_lines_3d(r1, v1, r2, v2, seed_points, step=0.14, n_ste
     return objs
 
 
-def add_lorentz_fragment_disc(center, normal_axis="y", radius=1.25, flatten=0.30, nuc_r=0.18,
-                              n_rings=3, palette="red_gray", seed=42):
-    """v17.0: Crisp, regular, Lorentz-contracted relativistic nuclear fragment disc (flat along beam
-    axis with neat concentric hexagonal-jittered matte nucleons — never random chunky blobs)."""
+def add_lorentz_fragment_disc(center, normal_axis="y", radius=0.82, flatten=0.34, nuc_r=0.22,
+                              n_rings=2, palette="red_gray", seed=42):
+    """v20.2: Compact, tightly packed, cohesive Lorentz-contracted relativistic nuclear pancake
+    (overlapping matte nucleons compressed along beam axis — zero sparse/scattered marbles!)."""
     rng = random.Random(seed)
     mats = {
         "red_gray": [
-            make_glossy_cartoon_mat(f"LorCoral_{seed}", PALETTE["coral"], roughness=0.48, coat=0.16, sss=0.16),
-            make_glossy_cartoon_mat(f"LorSlate_{seed}", PALETTE["slate"], roughness=0.50, coat=0.14, sss=0.12),
+            make_matte_editorial_mat(f"LorCoral_{seed}", EDITORIAL_PALETTE["participants"], roughness=0.62, coat=0.06, spec=0.20),
+            make_matte_editorial_mat(f"LorSlate_{seed}", EDITORIAL_PALETTE["spectators"], roughness=0.64, coat=0.05, spec=0.18),
         ],
         "red_blue": [
-            make_glossy_cartoon_mat(f"LorRed_{seed}", PALETTE["coral"], roughness=0.48, coat=0.16, sss=0.16),
-            make_glossy_cartoon_mat(f"LorBlue_{seed}", PALETTE["royal"], roughness=0.48, coat=0.16, sss=0.16),
+            make_matte_editorial_mat(f"LorRed_{seed}", EDITORIAL_PALETTE["participants"], roughness=0.62, coat=0.06, spec=0.20),
+            make_matte_editorial_mat(f"LorBlue_{seed}", PALETTE["royal"], roughness=0.62, coat=0.06, spec=0.20),
         ],
     }[palette]
     cx, cy, cz = center
@@ -1787,20 +1797,22 @@ def add_lorentz_fragment_disc(center, normal_axis="y", radius=1.25, flatten=0.30
         u_ax, v_ax, n_ax = Vector((1, 0, 0)), Vector((0, 0, 1)), Vector((0, 1, 0))
         sc = (1.0, flatten, 1.0)
 
+    # Dense hexagonal-like packing with ~28% overlap so the pancake reads as one cohesive nucleus
+    step = nuc_r * 1.42
     pts_2d = [(0.0, 0.0)]
     for ring in range(1, n_rings + 1):
-        rr = radius * (ring / float(n_rings)) * 0.88
+        rr = min(radius, ring * step)
         n_ang = max(6, ring * 6)
         for k in range(n_ang):
-            ang = 2.0 * math.pi * (k + 0.35 * (ring % 2)) / n_ang + rng.uniform(-0.08, 0.08)
+            ang = 2.0 * math.pi * (k + 0.35 * (ring % 2)) / n_ang + rng.uniform(-0.05, 0.05)
             pts_2d.append((rr * math.cos(ang), rr * math.sin(ang)))
 
     objs = []
     c_vec = Vector((cx, cy, cz))
     for i, (u, v) in enumerate(pts_2d):
-        w = rng.uniform(-0.18, 0.18) * nuc_r
+        w = rng.uniform(-0.14, 0.14) * nuc_r
         loc = c_vec + u_ax * u + v_ax * v + n_ax * w
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=18, ring_count=12, radius=nuc_r, location=tuple(loc))
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=14, radius=nuc_r, location=tuple(loc))
         sp = bpy.context.active_object
         sp.name = f"LorNuc_{seed}_{i}"
         sp.scale = sc
@@ -1808,3 +1820,106 @@ def add_lorentz_fragment_disc(center, normal_axis="y", radius=1.25, flatten=0.30
         sp.data.materials.append(mats[i % len(mats)])
         objs.append(sp)
     return objs
+
+
+# ── 17. v20.0 Composite 3-Valence-Quark Nucleons & Identified Hadrons ───────
+def add_composite_nucleon_3d(center=(0.0, 0.0, 0.0), radius=0.54, beam_axis="z",
+                             lorentz_flatten=0.72, bag_color=PALETTE["coral"],
+                             quark_colors=None, seed=42):
+    """v20.0 (Rule 45): Museum-grade composite 3-valence-quark nucleon (NO bare billiard sphere!):
+    Translucent Fresnel-rimmed nucleon bag (Lorentz-contracted along beam_axis) enclosing
+    3 distinct valence quarks connected by delicate 3D curly gluon flux springs."""
+    if quark_colors is None:
+        quark_colors = [(0.92, 0.22, 0.18), (0.14, 0.72, 0.36), (0.18, 0.42, 0.90)]
+    cx, cy, cz = center
+    rng = random.Random(seed)
+    if beam_axis == "x":
+        u_ax, v_ax, n_ax = Vector((0, 1, 0)), Vector((0, 0, 1)), Vector((1, 0, 0))
+        sc = (lorentz_flatten, 1.0, 1.0)
+    elif beam_axis == "y":
+        u_ax, v_ax, n_ax = Vector((1, 0, 0)), Vector((0, 0, 1)), Vector((0, 1, 0))
+        sc = (1.0, lorentz_flatten, 1.0)
+    else:
+        u_ax, v_ax, n_ax = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
+        sc = (1.0, 1.0, lorentz_flatten)
+
+    c_vec = Vector((cx, cy, cz))
+    q_pts = []
+    q_r = radius * 0.22
+    ring_r = radius * 0.43
+    ang0 = rng.uniform(0.0, 2.0 * math.pi)
+    for i in range(3):
+        ang = ang0 + 2.0 * math.pi * i / 3.0
+        pos = c_vec + u_ax * (ring_r * math.cos(ang)) + v_ax * (ring_r * math.sin(ang)) + n_ax * (rng.uniform(-0.08, 0.08) * radius * lorentz_flatten)
+        q_pts.append(pos)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=14, radius=q_r, location=tuple(pos))
+        q = bpy.context.active_object
+        q.name = f"ValenceQuark_{seed}_{i}"
+        q.visible_shadow = False
+        bpy.ops.object.shade_smooth()
+        q.data.materials.append(make_glossy_cartoon_mat(f"ValQMat_{seed}_{i}", quark_colors[i % len(quark_colors)], roughness=0.32, coat=0.25, emission=0.18, sss=0.18))
+
+    # 3 delicate curly gluon flux springs connecting the 3 valence quarks
+    for k in range(3):
+        p0, p1 = q_pts[k], q_pts[(k + 1) % 3]
+        dv = p1 - p0
+        u = dv.normalized()
+        n1 = u.cross(n_ax)
+        if n1.length < 1e-4:
+            n1 = u.cross(u_ax)
+        n1.normalize()
+        n2 = u.cross(n1).normalized()
+        pts = [
+            p0 + dv * (m / 30.0)
+            + (n1 * math.cos(2 * math.pi * 3.5 * m / 30.0) + n2 * math.sin(2 * math.pi * 3.5 * m / 30.0))
+            * (radius * 0.075 * math.sin(math.pi * m / 30.0))
+            for m in range(31)
+        ]
+        add_3d_curve_tube(f"NucGluon_{seed}_{k}", pts, radius=radius * 0.024, color=(0.35, 0.22, 0.14))
+
+    # Translucent Fresnel outer nucleon bag
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=36, ring_count=24, radius=radius, location=center)
+    bag = bpy.context.active_object
+    bag.name = f"NucleonBag_{seed}"
+    bag.scale = sc
+    bag.visible_shadow = False
+    bpy.ops.object.shade_smooth()
+    bag.data.materials.append(make_fresnel_glass_mat(f"NucBagMat_{seed}", color=bag_color, edge_opacity=0.58, core_opacity=0.14))
+    return bag
+
+
+def add_identified_hadron_3d(center=(0.0, 0.0, 0.0), species="pi", scale=0.14, seed=1):
+    """v20.0: Composite identified hadron (pi: 2-quark coral bag; K: 2-quark teal-gold bag; p: 3-quark royal bag)."""
+    cx, cy, cz = center
+    if species == "p":
+        bag_col = (0.18, 0.40, 0.88)
+        q_cols = [(0.92, 0.22, 0.18), (0.14, 0.72, 0.36), (0.18, 0.42, 0.90)]
+        offsets = [(0.0, 0.0, 0.40), (-0.36, 0.0, -0.22), (0.36, 0.0, -0.22)]
+        bag_r = scale * 1.18
+    elif species == "K":
+        bag_col = (0.06, 0.64, 0.50)
+        q_cols = [(0.06, 0.70, 0.56), (0.96, 0.74, 0.14)]  # light + strange quark
+        offsets = [(-0.34, 0.0, 0.0), (0.34, 0.0, 0.0)]
+        bag_r = scale * 1.04
+    else:  # pi
+        bag_col = (0.90, 0.24, 0.16)
+        q_cols = [(0.92, 0.22, 0.18), (0.08, 0.74, 0.84)]
+        offsets = [(-0.32, 0.0, 0.0), (0.32, 0.0, 0.0)]
+        bag_r = scale * 0.92
+
+    for i, (dx, dy, dz) in enumerate(offsets):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=14, ring_count=10, radius=bag_r * 0.32,
+                                             location=(cx + dx * bag_r, cy + dy * bag_r, cz + dz * bag_r))
+        q = bpy.context.active_object
+        q.name = f"IdHadQ_{species}_{seed}_{i}"
+        q.visible_shadow = False
+        bpy.ops.object.shade_smooth()
+        q.data.materials.append(make_glossy_cartoon_mat(f"IdHadQMat_{species}_{seed}_{i}", q_cols[i % len(q_cols)], roughness=0.35, coat=0.20, emission=0.22))
+
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=22, ring_count=16, radius=bag_r, location=center)
+    sh = bpy.context.active_object
+    sh.name = f"IdHadBag_{species}_{seed}"
+    sh.visible_shadow = False
+    bpy.ops.object.shade_smooth()
+    sh.data.materials.append(make_fresnel_glass_mat(f"IdHadBagMat_{species}_{seed}", color=bag_col, edge_opacity=0.62, core_opacity=0.18))
+    return sh
