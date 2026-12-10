@@ -1,16 +1,18 @@
 ---
 name: hep-nature-figure
-version: "6.0.1"
+version: "6.0.2"
 description: >-
   Zero-AI programmatic scientific figure engine for high-energy nuclear physics (HEP):
   3D Blender Cycles schematics (collision geometry, QGP fireballs, EM fields, detectors)
   and pure editable 2.5D vector SVG diagrams (Feynman/dipole graphs, QCD phase diagrams,
-  evolution strips, kinematics), gated by 25 executable physics checks (P1-P25) and
-  fail-closed COMPLETE/PARTIAL/ABSTAIN certification. Use for 科研配图、论文示意图、
-  高能核物理配图、Nature 级配图、碰撞示意图、QGP 示意图、手绘草图转配图、3D 示意图.
+  evolution strips, kinematics), gated by Two-Layer Physics Certification: 25 static
+  universal invariants (P1-P25) + per-figure LLM-synthesized executable dynamic contracts
+  (D1-Dk) with author Pre-Render Spec sign-off and fail-closed COMPLETE/PARTIAL/ABSTAIN
+  certification. Use for 科研配图、论文示意图、高能核物理配图、Nature 级配图、碰撞示意图、
+  QGP 示意图、手绘草图转配图、3D 示意图.
 ---
 
-# HEP Nature Figure — V6.0.0 Execution Protocol
+# HEP Nature Figure — V6.0.2 Execution Protocol
 
 ## 1. Dual-Route Zero-AI Architecture
 
@@ -35,17 +37,25 @@ Choose the rendering backend strictly by physical archetype — **never** use AI
 
 ---
 
-## 2. Mandatory Hard Physics Gate (`physics_gate.py`, `P1`–`P25`)
+## 2. Two-Layer Mandatory Physics Certification (`physics_gate.py` + `dynamic_gate.py`)
 
-Every figure script MUST run applicable checks from `assets/blender-cartoon-lib/physics_gate.py` BEFORE finalizing output, and save a JSON gate report (`write_gate_report`):
+Every figure script MUST pass **both** layers BEFORE finalizing output, and save a JSON gate report:
 
+### Layer 1 — Static Universal Kernel (`physics_gate.py`, `P1`–`P25`, immutable)
 - **Geometry & EM**: `P1` right-handed triad + beam=$z$, `P2` Biot–Savart $\vec{B}$, `P3` orbital $\vec{L}$, `P4` jet quenching $L_1<L_2$, `P5` $b\perp\text{beam}$, `P6` UPC $b>2R_A$ & $\boldsymbol{\epsilon}_\perp\parallel\mathbf{b}$, `P18` Lorentz force + Lenz $\vec{B}_{\text{in}}$.
 - **Hydro, Structure & Spin**: `P7` vorticity & $\Lambda$ pol., `P8`/`P17` deformed hydro & analytical $-\nabla P$, `P9` $^{16}\text{O}$ $\alpha$-cluster, `P10` spin-1 $\rho_{00}$ parity, `P19` spin mechanism–equation family lock (spin-$1/2$ linear $\cos\theta^*$ vs spin-$1$ $\cos^2\theta^*$), `P25` orthonormal helicity basis.
 - **Kinematics, QCD & Topology**: `P11` HBT $\Delta q\sim\hbar/R$, `P12` displaced vertex $\text{DCA}=L\sin\theta$ & opposite-charge curvature, `P13` 2D $p_T$ balance, `P14` DIS/TMD 3D planes, `P15` non-negative Bjorken proper time ($\tau\ge 0$; use $t<0$ pre-collision), `P16` QCD color singlets, `P20` mass-weighted Jacobi CM, `P21` opposite $q\bar{q}$ dipole fermion flow, `P22` semantic completeness, `P23` directed closed contours, `P24` multi-view coordinate consistency.
 
-Verify the gate suite anytime with:
+### Layer 2 — Per-Figure Dynamic Contracts (`dynamic_gate.py`, `D1`–`Dk`)
+For any figure-specific or long-tail physics/geometry not covered by `P1`–`P25`:
+1. **Synthesize `D1`–`Dk` BEFORE rendering** using `DynamicContract` primitives (`check_coplanar`, `check_perpendicular`, `check_parallel`, `check_point_side_separation`, `check_sector_partition`, `check_arc_matches_label`, `check_clearance`, `check_arrow_target_alignment`, `check_bbox_canvas_and_overlap`, or `check_custom` with explicit measured value + threshold).
+2. **Present `D1`–`Dk` in the Pre-Render Spec (`出图规格单`)** alongside visual elements so the author signs off on any domain conventions before Blender renders.
+3. **Execute & fail-closed certify** via `contract.certify(static_report=rep, out_json=...)` — never waive a Layer-1 static invariant; export editable `.blend` alongside `.svg` and `.png` for all Style B 3D scenes.
+
+Verify both gate suites anytime with:
 ```bash
 python assets/blender-cartoon-lib/physics_gate.py --selftest
+python assets/blender-cartoon-lib/dynamic_gate.py --selftest
 ```
 
 ---
